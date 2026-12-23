@@ -16,3 +16,4 @@
 - Tool descriptions: the agent converts dates itself and never asks for a format.
 - Second voice call: gentler wait line, no lookup before both details, easier incident-date question.
 - Caller-requested wording: ask policy number then date of birth, no lookup filler, no suggested dates, shorter confirmation.
+- Voice bug: spoken policy numbers were sent unconverted with an empty date of birth. Format rules added; lookup line is now 'Thank you.'

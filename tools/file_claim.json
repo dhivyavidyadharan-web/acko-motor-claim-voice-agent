@@ -10,7 +10,7 @@
     "properties": {
       "policy_number": {
         "type": "string",
-        "description": "Verified policy number, for example POL-100101."
+        "description": "Exactly POL- followed by six digits, for example POL-100102. Convert the spoken words yourself: \"p o l one zero zero one zero two\" is POL-100102. Never send spaces or number words."
       },
       "incident_date": {
         "type": "string",

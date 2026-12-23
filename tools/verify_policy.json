@@ -6,7 +6,7 @@
     "properties": {
       "policy_number": {
         "type": "string",
-        "description": "Policy number in the format POL-100102. If the caller says only the digits, send the digits."
+        "description": "Exactly POL- followed by six digits, for example POL-100102. Convert the spoken words yourself: \"p o l one zero zero one zero two\" is POL-100102. Never send spaces or number words."
       },
       "dob": {
         "type": "string",
@@ -29,5 +29,8 @@
       "dob": "%(dob)s"
     }
   },
-  "pre_call_message": ""
+  "pre_call_message": {
+    "en": "Thank you.",
+    "hi": "धन्यवाद।"
+  }
 }
