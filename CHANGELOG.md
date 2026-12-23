@@ -24,3 +24,4 @@
 - Cross-checked 14 loopholes; duplicate question passed in chat (CLM-5002); known gaps recorded.
 - Aligned with the brief: second failed check transfers, birth date only re-asked, lookup line restored. Test plan re-run: 15/15 text cases passed.
 - Added measured reply delay and an estimated payback to the business case and deck.
+- Fewer handovers outside the case rules; fixed the second failed check asking for the policy number again; added test caller sheet.
