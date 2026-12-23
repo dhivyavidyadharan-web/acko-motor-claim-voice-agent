@@ -11,7 +11,8 @@ ap.add_argument("--dry-run", action="store_true")
 args = ap.parse_args()
 
 load = lambda name: json.loads((ROOT / name).read_text(encoding="utf-8"))
-TOOLS = ["verify_policy", "get_claim_status", "file_claim", "transfer_call"]
+# transfer_call is not deployed: the handover is spoken and the call ends (tools/transfer_call.md)
+TOOLS = ["verify_policy", "get_claim_status", "file_claim"]
 v, missing = values(), set()
 v["SYSTEM_PROMPT"] = (ROOT / "prompts" / "agent_prompt.md").read_text(encoding="utf-8")
 

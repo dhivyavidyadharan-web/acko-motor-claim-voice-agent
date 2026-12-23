@@ -22,7 +22,7 @@ Details, states and error handling: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 | [verify_policy](tools/verify_policy.json) | GET /v1/insurance/policies | Policy number and date of birth are known | Read |
 | [get_claim_status](tools/get_claim_status.json) | GET /v1/insurance/claims | A verified caller asks about a claim | Read |
 | [file_claim](tools/file_claim.json) | POST /v1/insurance/claims | Active policy, read-back, clear yes | Write, never retried |
-| [transfer_call](tools/transfer_call.md) | Bolna built-in | Injury, dispute, request, two failed checks | Handoff |
+| [Spoken handover](tools/transfer_call.md) | Agent line, then the call ends | Injury, dispute, request, two failed checks | No real transfer |
 
 ## Safety and privacy
 - Nothing is shared before verification; another policy's claim is refused.
@@ -32,7 +32,7 @@ Details, states and error handling: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 - Consent and ownership are enforced by the prompt only. See [open issues](docs/OPEN_ISSUES.md).
 
 ## Results
-18 of 21 cases passed in text chat; 3 need voice calls. [Evaluation set](evals/eval_set.md) | [Test log](evals/test_log.md)
+15 of 25 cases passed in text chat; 7 need a re-check; 3 need voice calls. [Evaluation set](evals/eval_set.md) | [Test log](evals/test_log.md)
 
 Delay per turn: not yet measured. Cost: estimate of Rs 16 per 3-minute call, see [business case](docs/BUSINESS_CASE.md).
 

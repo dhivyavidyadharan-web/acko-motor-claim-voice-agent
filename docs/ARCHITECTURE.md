@@ -2,7 +2,7 @@
 
 ![Components map](../architecture/components_map.png)
 
-Caller, telephony or browser, Bolna speech-to-text, language model, tool choice, Mesa Sandbox API, reply, Bolna text-to-speech, caller. A human takes over through Transfer Call. Call History and the test log are the monitoring layer. There is no backend of our own: Bolna calls the sandbox directly.
+Caller, telephony or browser, Bolna speech-to-text, language model, tool choice, Mesa Sandbox API, reply, Bolna text-to-speech, caller. For handover the agent says it is transferring the call to a human agent and ends the call; no live transfer is wired. Call History and the test log are the monitoring layer. There is no backend of our own: Bolna calls the sandbox directly.
 
 ## Conversation states
 | State | Needs | Tools allowed | Never | Next, or on failure |
@@ -16,7 +16,7 @@ Caller, telephony or browser, Bolna speech-to-text, language model, tool choice,
 | Submit | clear yes | file_claim once | retry | Confirmation; uncertain: handoff |
 | Status lookup | claim ID | get_claim_status | invent status | Ownership check |
 | Ownership check | returned policy_number | none | disclose a mismatch | Status reply, or decline |
-| Handoff | reason | transfer_call | promise an outcome | Callback promise if it cannot connect |
+| Handoff | reason | none (spoken line) | promise an outcome | Call ends |
 | API failure | error or no reply | one retry on reads | invent success | Offer a human |
 | Completion | caller says nothing else | end call | end during a claim | |
 

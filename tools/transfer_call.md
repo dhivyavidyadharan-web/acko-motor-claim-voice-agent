@@ -1,9 +1,8 @@
-# Transfer Call (Bolna built-in)
+# Handover to a human agent
 
-- **When:** injury, dispute or complaint, caller asks for a human, two failed checks, or the claim system fails and the caller wants help.
-- **Destination:** not given in the case. A number controlled by the builder is used for testing and is kept in `.env` as `TRANSFER_PHONE_NUMBER`.
-- **Before transferring:** the agent says in one sentence why, and what it has noted.
-- **If it cannot connect:** the agent says a colleague will call back, and stops the claim.
-- **Status:** configured. NOT tested on a live phone call. Web and chat tests cannot connect a transfer.
+- **What happens:** the agent says one caring sentence, the reason, then "I am transferring the call to a human agent", and ends the call.
+- **No live transfer:** nothing is connected to a person. The builder chose this for the assessment.
+- **When:** injury or pain, dispute or complaint, caller asks for a human, two failed checks, or the caller accepts help after the claim system fails.
+- **Status:** prompt and hang-up rule deployed. The new line and the automatic hang-up are not yet tested on a voice call.
 
-The JSON used at deploy time is in [transfer_call.json](transfer_call.json).
+[transfer_call.json](transfer_call.json) is kept for a future live transfer. It is **not deployed**.
