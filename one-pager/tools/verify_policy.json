@@ -28,5 +28,6 @@
       "policy_number": "%(policy_number)s",
       "dob": "%(dob)s"
     }
-  }
+  },
+  "pre_call_message": ""
 }
