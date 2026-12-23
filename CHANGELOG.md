@@ -12,3 +12,4 @@
 - Voice call: the agent told a cricket joke. Made the off-topic rule strict.
 - Limited the agent strictly to claim tasks (no general, personal or company questions).
 - Money demands now get the money answer, not the off-topic line; जी only in Hindi; other policies declined.
+- Voice call fixes: speech speed 0.9, longer pause before replying (700 ms), 3 words to interrupt, two failed checks then handover, no format talk.

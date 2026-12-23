@@ -41,7 +41,7 @@
             "stream": true,
             "encoding": "linear16",
             "sampling_rate": 16000,
-            "endpointing": 250,
+            "endpointing": 700,
             "fallbacks": [
               {
                 "provider": "sarvam",
@@ -55,7 +55,8 @@
               "voice": "Priya",
               "voice_id": "priya",
               "model": "bulbul:v3",
-              "language": "en"
+              "language": "en",
+              "speed": 0.9
             },
             "stream": true,
             "buffer_size": 150,
@@ -82,12 +83,13 @@
         "task_config": {
           "call_terminate": 420,
           "hangup_after_silence": 30,
-          "number_of_words_for_interruption": 2,
+          "number_of_words_for_interruption": 3,
           "inbound_limit": -1,
           "noise_cancellation_level": 80,
           "hangup_after_LLMCall": true,
           "call_cancellation_prompt": "End the call immediately after you have said 'I am transferring the call to a human agent' in any language. Otherwise end the call only when the caller has said they need nothing more and has said goodbye, or has asked to end the call. Never end while a claim is being collected or confirmed.",
-          "check_user_online_message": "I'm still here. Please take your time."
+          "check_user_online_message": "I'm still here. Please take your time.",
+          "incremental_delay": 1200
         }
       }
     ]

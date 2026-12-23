@@ -9,7 +9,8 @@
           "voice": "Priya",
           "voice_id": "priya",
           "model": "bulbul:v3",
-          "language": "en"
+          "language": "en",
+          "speed": 0.9
         },
         "stream": true,
         "buffer_size": 150,
@@ -29,7 +30,8 @@
       "transcriber": {
         "provider": "sarvam",
         "model": "saaras:v4",
-        "language": "hi"
+        "language": "hi",
+        "endpointing": 700
       },
       "synthesizer": {
         "provider": "sarvam",
@@ -37,7 +39,8 @@
           "voice": "Priya",
           "voice_id": "priya",
           "model": "bulbul:v3",
-          "language": "hi"
+          "language": "hi",
+          "speed": 0.9
         },
         "stream": true,
         "buffer_size": 150,
