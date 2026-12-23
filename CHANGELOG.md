@@ -8,3 +8,4 @@
 - Replaced the live transfer tool with a spoken handover followed by the end of the call.
 - Added the one-pager folder for submission.
 - Added the one-page PDF.
+- Softer silence line, 30 s silence hang-up; rules for duplicate claims, deaths, contradictions, documents already sent, Hindi greeting.

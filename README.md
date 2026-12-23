@@ -32,7 +32,7 @@ Details, states and error handling: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 - Consent and ownership are enforced by the prompt only. See [open issues](docs/OPEN_ISSUES.md).
 
 ## Results
-15 of 25 cases passed in text chat; 7 need a re-check; 3 need voice calls. [Evaluation set](evals/eval_set.md) | [Test log](evals/test_log.md)
+22 of 25 cases passed in text chat; 3 need voice calls. [Evaluation set](evals/eval_set.md) | [Test log](evals/test_log.md)
 
 Delay per turn: not yet measured. Cost: estimate of Rs 16 per 3-minute call, see [business case](docs/BUSINESS_CASE.md).
 
