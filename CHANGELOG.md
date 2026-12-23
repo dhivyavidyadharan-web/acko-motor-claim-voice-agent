@@ -20,3 +20,4 @@
 - Failed verification: one repeat request, then offer a human claims agent; transfer line on yes. Passed in text chat with two unknown policies.
 - A second off-topic message in a row now ends the call politely. Passed in text chat; normal claim flow up to confirmation still passes.
 - Added docs/AGENT_RUBRIC.md: non-negotiables, retry limits and 39 scenarios, with gaps marked. Agent not changed.
+- Added gap rules (danger, retry limits, account changes, other languages); off-topic now ends on the third. Chat: off-topic, account change, danger, maybe-then-yes filed CLM-5864. Fixed re-asking of details already given.
