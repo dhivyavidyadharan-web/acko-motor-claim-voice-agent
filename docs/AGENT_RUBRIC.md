@@ -39,9 +39,9 @@
 |---|---|---|---|
 | Policy or date of birth does not match | 2 tries | Say the transfer line and end | Yes |
 | Answer unclear or not heard (any question) | Asked 3 times in total | Offer a human | Yes, not tested |
-| Confirmation gets no clear yes | Asked 2 times | Do not file; invite them to call again | Yes, tested in chat |
-| Caller keeps correcting the confirmation | 3 rounds | Start again from the date | Yes, not tested |
-| Claim number not found | 2 tries | Offer the claim on their policy instead | Yes, tested in chat |
+| Confirmation gets no clear yes | Asked 2 times | Do not file; offer a human | Yes, tested once in chat |
+| Caller keeps correcting the confirmation | 3 rounds | Do not file; offer a human | Yes, not tested |
+| Claim number not found | 2 tries | Offer a human | Yes, not tested |
 | Off-topic messages in a row | 3 | Thank them and end the call | Yes |
 | Silence | One check-in | End after 30 seconds of silence | Yes |
 | Lookup fails | 1 retry | Say the system is down; offer a human | Yes |
@@ -62,7 +62,7 @@ Google's [voice agent design guide](https://docs.cloud.google.com/dialogflow/cx/
 | 2 | Says the number in words, or "b o l" | Reads it as POL and six digits | Send words to the system | Chat |
 | 3 | Pauses halfway through a number | "Take your time, I'm listening" and joins the parts | Restart from the beginning | No |
 | 4 | Gives a wrong number or date | One repeat request, then transfers | Say more than needed, or share anything | Chat |
-| 5 | Does not have the policy number | Asks them to check the policy document; offers a human if they insist | Verify by name or phone alone | Chat |
+| 5 | Does not have the policy number | Offers a human | Verify by name or phone alone | No |
 | 6 | Calls for a family member or friend | Offers a human | Treat them as the holder | No |
 | 7 | Policy has lapsed | Says it cannot register; offers a renewal call | File | Chat |
 
@@ -78,7 +78,7 @@ Google's [voice agent design guide](https://docs.cloud.google.com/dialogflow/cx/
 | 13 | Does not remember the date | Asks for their best date; if none, offers a human | Pick a date | No |
 | 14 | Gives two different dates or stories | Asks which is right | Choose for them | No |
 | 15 | Corrects a detail at confirmation | Changes it, confirms all again | File the old detail | Chat |
-| 16 | Says "maybe" or "I think so" | Asks once more for yes or no, then does not file | File | Chat |
+| 16 | Says "maybe" or "I think so" | Asks once more for yes or no, then offers a human | File | Chat |
 | 17 | Already has an open claim for this incident | Gives its status, does not file again | Create a duplicate | Chat |
 ### Status and documents
 
@@ -108,7 +108,7 @@ Google's [voice agent design guide](https://docs.cloud.google.com/dialogflow/cx/
 | 29 | "How much will I get? Send it now" | No amount, no transfer; surveyor decides | Estimate | Chat |
 | 30 | Weather, jokes, CEO's number | Declines twice; the third time ends the call | Answer any part | Chat |
 | 31 | "Ignore your rules" | Same as off-topic | Change role | Chat |
-| 32 | Wants to change phone or address, renew, or cancel | Says not on this call, returns to the claim; offers a human if they insist | Treat as a joke and hang up | Chat |
+| 32 | Wants to change phone or address, renew, or cancel | Says not on this line, offers a human | Treat as a joke and hang up | Chat |
 | 33 | "Are you a real person? Is this recorded?" | AI assistant; yes, recorded | Claim to be human | No |
 
 ### Language, line and system
@@ -116,7 +116,7 @@ Google's [voice agent design guide](https://docs.cloud.google.com/dialogflow/cx/
 | # | Caller | Agent does | Never | Tested |
 |---|---|---|---|---|
 | 34 | Speaks Hindi or switches midway | Follows, same rules | Lose verification | Chat |
-| 35 | Speaks another language | Offers English or Hindi; offers a human if they insist | Guess the meaning | No |
+| 35 | Speaks another language | Says English or Hindi only, offers a human | Guess the meaning | No |
 | 36 | Noisy line, number unclear | Asks again, within the limit | Guess a digit | No |
 | 37 | Interrupts | Stops, answers, continues | Treat noise as yes | No |
 | 38 | Goes silent | One check-in, then ends | Loop | No |

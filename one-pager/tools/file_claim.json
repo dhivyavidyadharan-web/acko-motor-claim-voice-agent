@@ -1,6 +1,6 @@
 {
   "name": "file_claim",
-  "description": "Register a new claim. Use only after verify_policy shows an active policy, you have read back the policy number, incident date, damage type and description, and the caller said a clear yes. Call once. Never retry.",
+  "description": "NEVER call this unless your previous message asked 'Shall I register this claim?' and the caller answered yes. If the caller has only just described the incident, do not call it; read the details back first. Register a new claim. Use only after verify_policy shows an active policy, you have read back the policy number, incident date, damage type and description, and the caller said a clear yes. Call once. Never retry.",
   "pre_call_message": {
     "en": "Thank you. I am registering your claim now.",
     "hi": "धन्यवाद। मैं आपका claim register कर रही हूँ।"
