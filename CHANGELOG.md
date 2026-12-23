@@ -9,3 +9,5 @@
 - Added the one-pager folder for submission.
 - Added the one-page PDF.
 - Softer silence line, 30 s silence hang-up; rules for duplicate claims, deaths, contradictions, documents already sent, Hindi greeting.
+- Voice call: the agent told a cricket joke. Made the off-topic rule strict.
+- Limited the agent strictly to claim tasks (no general, personal or company questions).
