@@ -79,8 +79,7 @@ Google's [voice agent design guide](https://docs.cloud.google.com/dialogflow/cx/
 | 14 | Gives two different dates or stories | Asks which is right | Choose for them | No |
 | 15 | Corrects a detail at confirmation | Changes it, confirms all again | File the old detail | Chat |
 | 16 | Says "maybe" or "I think so" | Asks once more for yes or no, then offers a human | File | Chat |
-| 17 | Already has an open claim for this incident | Gives its status, does not file again | Create a duplicate | No |
-
+| 17 | Already has an open claim for this incident | Gives its status, does not file again | Create a duplicate | Chat |
 ### Status and documents
 
 | # | Caller | Agent does | Never | Tested |
@@ -127,3 +126,9 @@ Google's [voice agent design guide](https://docs.cloud.google.com/dialogflow/cx/
 
 - Theft claims generally need a police FIR, and third-party injury makes one mandatory ([Bajaj Allianz](https://www.bajajallianz.com/blog/?p=9617), [Zurich Kotak](https://www.zurichkotak.com/claims/motor-insurance-claim/list-of-documents)). The case's system does not mention an FIR, so the agent says nothing about it.
 - No source was found for flood or engine-damage advice, so the agent gives none.
+
+## Known gaps
+
+- The human agent gets no summary: the handover is a spoken line and the call ends.
+- The test system does not list newly filed claims as open, so a repeat filing would not be caught.
+- Indian accents and Hindi on a voice call are not yet tested.
