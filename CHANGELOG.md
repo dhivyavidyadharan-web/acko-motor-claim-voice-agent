@@ -26,3 +26,4 @@
 - Added measured reply delay and an estimated payback to the business case and deck.
 - Fewer handovers outside the case rules; fixed the second failed check asking for the policy number again; added test caller sheet.
 - 13:20: restored the tested prompt (undoes the softer handovers) and added ask-before-filing and second-failure rules.
+- 13:31: ask what happened before reading a claim back; checked in text chat.
