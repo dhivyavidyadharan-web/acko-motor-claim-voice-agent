@@ -1,0 +1,50 @@
+{
+  "name": "file_claim",
+  "description": "Register a new claim. Use only after verify_policy shows an active policy, you have read back the policy number, incident date, damage type and description, and the caller said a clear yes. Call once. Never retry.",
+  "pre_call_message": {
+    "en": "Thank you. I am registering your claim now.",
+    "hi": "धन्यवाद। मैं आपका claim register कर रही हूँ।"
+  },
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "policy_number": {
+        "type": "string",
+        "description": "Verified policy number, for example POL-100101."
+      },
+      "incident_date": {
+        "type": "string",
+        "description": "Date of the incident in YYYY-MM-DD format, not in the future."
+      },
+      "damage_type": {
+        "type": "string",
+        "description": "One of: collision, theft, flood, fire, glass, other."
+      },
+      "description": {
+        "type": "string",
+        "description": "One or two sentences in English on what happened."
+      }
+    },
+    "required": [
+      "policy_number",
+      "incident_date",
+      "damage_type",
+      "description"
+    ]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "POST",
+    "url": "{{SANDBOX_BASE_URL}}/insurance/claims",
+    "api_token": "Bearer {{SANDBOX_API_TOKEN}}",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "param": {
+      "policy_number": "%(policy_number)s",
+      "incident_date": "%(incident_date)s",
+      "damage_type": "%(damage_type)s",
+      "description": "%(description)s"
+    }
+  }
+}

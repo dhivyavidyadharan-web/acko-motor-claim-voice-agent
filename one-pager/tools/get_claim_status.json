@@ -1,0 +1,30 @@
+{
+  "name": "get_claim_status",
+  "description": "Use this when a verified caller asks about an existing claim. Use the claim ID from verify_policy or the one the caller says. Check the returned policy_number matches the verified policy before sharing anything.",
+  "pre_call_message": {
+    "en": "Let me check the status of your claim.",
+    "hi": "मैं आपके claim का status देखती हूँ।"
+  },
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "claim_id": {
+        "type": "string",
+        "description": "Claim ID in the format CLM-5002. If the caller says only the digits, send the digits."
+      }
+    },
+    "required": [
+      "claim_id"
+    ]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "GET",
+    "url": "{{SANDBOX_BASE_URL}}/insurance/claims",
+    "api_token": "Bearer {{SANDBOX_API_TOKEN}}",
+    "headers": {},
+    "param": {
+      "claim_id": "%(claim_id)s"
+    }
+  }
+}
