@@ -14,3 +14,4 @@
 - Money demands now get the money answer, not the off-topic line; जी only in Hindi; other policies declined.
 - Voice call fixes: speech speed 0.9, longer pause before replying (700 ms), 3 words to interrupt, two failed checks then handover, no format talk.
 - Tool descriptions: the agent converts dates itself and never asks for a format.
+- Second voice call: gentler wait line, no lookup before both details, easier incident-date question.
