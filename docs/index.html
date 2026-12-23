@@ -1,17 +1,30 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Motor claim voice agent (student demo)</title>
-<style>body{font-family:system-ui,sans-serif;max-width:40rem;margin:3rem auto;padding:0 1rem;line-height:1.5}td,th{border:1px solid #ccc;padding:6px 10px;text-align:left}table{border-collapse:collapse}</style></head>
+<style>
+:root{--p:#582CDB;--d:#2A1470;--l:#F5F2FD}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;color:#22202e;background:var(--l)}
+header{background:linear-gradient(135deg,var(--d),var(--p));color:#fff;padding:2.5rem 1rem 4.5rem}
+.w{max-width:44rem;margin:0 auto}h1{margin:0 0 .3rem;font-size:1.9rem}header p{margin:0;opacity:.9}
+main{padding:0 1rem 7rem}.card{background:#fff;border-radius:14px;box-shadow:0 6px 24px rgba(42,20,112,.10);padding:1.3rem 1.5rem;margin:0 auto 1rem;max-width:44rem}
+.first{margin-top:-2.8rem;border-top:4px solid var(--p)}h2{margin:0 0 .6rem;font-size:1.1rem;color:var(--d)}
+table{width:100%;border-collapse:collapse;font-size:.93rem}th{color:var(--p);font-size:.8rem;text-transform:uppercase}
+td,th{text-align:left;padding:.55rem .4rem;border-bottom:1px solid #ece8f8;vertical-align:top}
+small,footer{color:#6b6880;font-size:.85rem}footer{max-width:44rem;margin:0 auto}
+</style></head>
 <body>
-<h1>Motor claim voice agent</h1>
-<p>Student demo for Mesa School with mock data. Not affiliated with or endorsed by Acko. English or Hindi.</p>
-<p><b>Click the button at the bottom right and allow the microphone.</b></p>
+<header><div class="w"><h1>Motor claim voice agent</h1><p>File a claim or check its status, in English or Hindi.</p></div></header>
+<main>
+<section class="card first"><h2>Start a call</h2>
+<p>Press <b>Talk to the claim agent</b> at the bottom right and allow your microphone. Headphones and a quiet room work best.</p></section>
+<section class="card"><h2>Callers you can try (mock records)</h2>
+<table><tr><th>Say</th><th>Then</th><th>Expect</th></tr>
+<tr><td><b>POL-100101</b><br>22 May 1980</td><td>"A new claim. A bike hit my rear bumper today." Then "yes".</td><td>Read-back, then a claim number</td></tr>
+<tr><td><b>POL-100102</b><br>3 September 1987</td><td>"Where is my claim?"</td><td>Status, next step, pending document</td></tr>
+<tr><td><b>POL-100105</b><br>3 March 1969</td><td>"I want to file a claim."</td><td>Lapsed policy, not filed</td></tr></table>
+<p><small>A handover to a human is spoken only: the agent says so and the call ends.</small></p></section>
+<footer>Student demo for Mesa School with mock data. Not affiliated with or endorsed by Acko.</footer>
+</main>
 <bolna-widget agent-id="873a6eea-4030-430a-9ed8-8e01eb98cbef" public-key="pk_6e2eed2772ef4ffd066c0d8a00e04dd8" variant="pill" heading="Talk to the claim agent"></bolna-widget>
 <script src="https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.2.0/dist/bolna-widget.min.js" async></script>
-<h2>Test records</h2>
-<table><tr><th>Policy</th><th>Date of birth</th><th>Try</th></tr>
-<tr><td>POL-100101</td><td>22 May 1980</td><td>File a new claim</td></tr>
-<tr><td>POL-100102</td><td>3 September 1987</td><td>Ask where the claim is</td></tr>
-<tr><td>POL-100105</td><td>3 March 1969</td><td>Lapsed policy</td></tr></table>
-<p>A handover to a human is spoken only: the agent says so and ends the call.</p>
 </body></html>

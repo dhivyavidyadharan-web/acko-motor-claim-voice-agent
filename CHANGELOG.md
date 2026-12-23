@@ -28,3 +28,4 @@
 - 13:20: restored the tested prompt (undoes the softer handovers) and added ask-before-filing and second-failure rules.
 - 13:31: ask what happened before reading a claim back; checked in text chat.
 - 13:45: reply in the caller's language; a status question gets the status; checked in text chat.
+- 13:47: restyled the call page; same widget and link.
