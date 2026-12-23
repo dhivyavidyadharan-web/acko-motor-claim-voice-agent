@@ -8,7 +8,7 @@ Student case study for Mesa School with mock data. Not affiliated with or endors
 
 **Will not:** promise money or approval, file without consent, or read out another person's claim.
 
-**Evidence:** 22 of 25 cases passed in text chat; 3 need voice calls. Delay per turn: not yet measured.
+**Evidence:** 15 of 15 text cases from the brief's test plan passed on the final agent; the wrong-key case passed on an earlier version; the slow-tool case needs a voice call. Total delay per turn: not measured.
 
 **Cost (estimate):** about Rs 16 of agent time for a 3-minute call against Rs 45 for a human call (class example). Details and assumptions in [BUSINESS_CASE.md](BUSINESS_CASE.md).
 

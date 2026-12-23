@@ -22,3 +22,4 @@
 - Added docs/AGENT_RUBRIC.md: non-negotiables, retry limits and 39 scenarios, with gaps marked. Agent not changed.
 - Added gap rules (danger, retry limits, account changes, other languages); off-topic now ends on the third. Chat: off-topic, account change, danger, maybe-then-yes filed CLM-5864. Fixed re-asking of details already given.
 - Cross-checked 14 loopholes; duplicate question passed in chat (CLM-5002); known gaps recorded.
+- Aligned with the brief: second failed check transfers, birth date only re-asked, lookup line restored. Test plan re-run: 15/15 text cases passed.

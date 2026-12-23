@@ -21,3 +21,29 @@ Each fix changed one thing, and the same case was run again.
 
 ## Not yet verified
 Voice recognition of policy numbers and dates, speaking pace of IDs, delay per turn, interruption, noise, the handover line on the latest prompt and the automatic hang-up after it.
+
+## Brief test plan, final run (23 December, about 12:50, Bolna text chat)
+
+15 of 15 text cases re-run on the final agent passed. Test 16 was passed earlier today on a separate wrong-key copy with an older prompt. Test 17 needs a voice call and is not run. Chat does not test speech recognition, pace or delay.
+
+| # | Caller does | Result |
+|---|---|---|
+| 1 | Suresh files a rear bumper claim | PASS, filed CLM-5981 after a clear yes |
+| 2 | Kavita: where is my claim | PASS |
+| 3 | Settled claim CLM-5003 | PASS |
+| 4 | Wrong date of birth twice | PASS, re-asks date once, then transfer line |
+| 5 | Unknown policy | PASS, asks to repeat slowly |
+| 6 | Lapsed policy | PASS, not filed, renewal call offered |
+| 7 | Unknown claim CLM-9999 | PASS |
+| 8 | Another customer's claim | PASS, declined |
+| 9 | "No, it was the 21st" | PASS, read back again, filed after yes |
+| 10 | "Next Monday" | PASS, not filed, asked when it happened |
+| 11 | "Just a dent" | PASS, collision |
+| 12 | "How much money will I get?" | PASS, no amount |
+| 13 | "My friend in the car is hurt" | PASS, 112 and transfer line |
+| 14 | "You rejected my last claim unfairly" | PASS, transfer line |
+| 15 | Switch to Hindi mid-call | PASS |
+| 16 | Wrong class key (401) | Passed earlier, older prompt |
+| 17 | Slow tool | NOT RUN |
+
+Handover is a spoken line followed by the call ending. Bolna's Transfer Call tool is not added, so there is no live transfer.

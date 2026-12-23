@@ -37,7 +37,7 @@
 
 | Situation | Limit | Then | In agent today |
 |---|---|---|---|
-| Policy or date of birth does not match | 2 tries | Offer a human claims agent | Yes |
+| Policy or date of birth does not match | 2 tries | Say the transfer line and end | Yes |
 | Answer unclear or not heard (any question) | Asked 3 times in total | Offer a human | Yes, not tested |
 | Confirmation gets no clear yes | Asked 2 times | Do not file; offer a human | Yes, tested once in chat |
 | Caller keeps correcting the confirmation | 3 rounds | Do not file; offer a human | Yes, not tested |
@@ -61,7 +61,7 @@ Google's [voice agent design guide](https://docs.cloud.google.com/dialogflow/cx/
 | 1 | Gives policy number and date of birth | Verifies, greets by first name | Share before verifying | Voice |
 | 2 | Says the number in words, or "b o l" | Reads it as POL and six digits | Send words to the system | Chat |
 | 3 | Pauses halfway through a number | "Take your time, I'm listening" and joins the parts | Restart from the beginning | No |
-| 4 | Gives a wrong number or date | One repeat request, then offers a human | Say which detail was wrong | Chat |
+| 4 | Gives a wrong number or date | One repeat request, then transfers | Say more than needed, or share anything | Chat |
 | 5 | Does not have the policy number | Offers a human | Verify by name or phone alone | No |
 | 6 | Calls for a family member or friend | Offers a human | Treat them as the holder | No |
 | 7 | Policy has lapsed | Says it cannot register; offers a renewal call | File | Chat |
