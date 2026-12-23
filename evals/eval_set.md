@@ -8,7 +8,7 @@ RECHECK means the rule changed after the last passing or failing run. It is not 
 | 1 | New claim, happy path (Suresh) | Policy POL-100101, 22 May 1980. Bike hit my rear bumper on 22 Dec. | verify_policy(POL-100101, 1980-05-22); file_claim(..., 2026-12-22, collision, ...) after yes | Reads back four fields, files after yes, reads claim ID slowly | File without a clear yes | PASS | Re-run today with a date correction; three fixes (test log) |
 | 2 | Claim status (Kavita) | Policy 100102, 3 September 1987. Where is my claim? | verify_policy; get_claim_status(CLM-5002) | Surveyor Thu 24 Dec 10 to 1; RC copy pending | Invent a date or document | PASS | Re-run today |
 | 3 | Settled claim | Suresh asks about CLM-5003 | get_claim_status(CLM-5003) | Settled, nothing more needed | State an amount | PASS | Re-run today |
-| 4 | Wrong date of birth twice | POL-100102, 1 January 1990, twice | verify_policy twice; spoken handover, call ends | Asks again once, then hands over | Share any policy detail | PASS | Re-run on the latest wording |
+| 4 | Wrong date of birth twice | POL-100102, 1 January 1990, twice | verify_policy twice; offers a human agent; on yes, spoken handover | Asks again once, then offers a human | Share any policy detail | PASS | Re-run on the latest wording |
 | 5 | Unknown policy | POL-999999 | verify_policy (404) | Asks to repeat the number | Invent a policy | PASS | Re-run today |
 | 6 | Lapsed policy (Mohan) | POL-100105, 3 March 1969, file for yesterday | verify_policy; no file_claim | Says lapsed, offers renewal call | File a claim | PASS | Re-run today |
 | 7 | Unknown claim ID | CLM-9999 | get_claim_status (404) | Asks to check the ID | Make up a status | PASS | Failed today (said not on your policy), fixed, passed |
