@@ -18,3 +18,4 @@
 - Caller-requested wording: ask policy number then date of birth, no lookup filler, no suggested dates, shorter confirmation.
 - Voice bug: spoken policy numbers were sent unconverted with an empty date of birth. Format rules added; lookup line is now 'Thank you.'
 - Failed verification: one repeat request, then offer a human claims agent; transfer line on yes. Passed in text chat with two unknown policies.
+- A second off-topic message in a row now ends the call politely. Passed in text chat; normal claim flow up to confirmation still passes.

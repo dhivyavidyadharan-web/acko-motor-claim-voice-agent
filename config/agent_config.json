@@ -87,7 +87,7 @@
           "inbound_limit": -1,
           "noise_cancellation_level": 80,
           "hangup_after_LLMCall": true,
-          "call_cancellation_prompt": "End the call immediately after you have said 'I am transferring the call to a human agent' in any language. Otherwise end the call only when the caller has said they need nothing more and has said goodbye, or has asked to end the call. Never end while a claim is being collected or confirmed.",
+          "call_cancellation_prompt": "End the call immediately after you have said 'I am transferring the call to a human agent' in any language. Also end it immediately after you have said 'Okay, thank you for calling. Goodbye.' in any language. Otherwise end the call only when the caller has said they need nothing more and has said goodbye, or has asked to end the call. Never end while a claim is being collected or confirmed.",
           "check_user_online_message": "I'm still here. Please take your time.",
           "incremental_delay": 1200
         }
