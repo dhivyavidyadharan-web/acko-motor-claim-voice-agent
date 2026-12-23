@@ -7,3 +7,4 @@
 - Fixed read-back, unknown claim ID, date, pain, money and Hindi voice issues (see evals/test_log.md).
 - Replaced the live transfer tool with a spoken handover followed by the end of the call.
 - Added the one-pager folder for submission.
+- Added the one-page PDF.
