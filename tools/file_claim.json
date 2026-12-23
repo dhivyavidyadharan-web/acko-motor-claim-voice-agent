@@ -14,7 +14,7 @@
       },
       "incident_date": {
         "type": "string",
-        "description": "Date of the incident in YYYY-MM-DD format, not in the future."
+        "description": "Date of the incident in YYYY-MM-DD format, not in the future. You convert what the caller said into this format yourself; never ask the caller to use a format."
       },
       "damage_type": {
         "type": "string",

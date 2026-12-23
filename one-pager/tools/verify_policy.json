@@ -14,7 +14,7 @@
       },
       "dob": {
         "type": "string",
-        "description": "Holder's date of birth in YYYY-MM-DD format, for example 1987-09-03."
+        "description": "Holder's date of birth in YYYY-MM-DD format, for example 1987-09-03. You convert what the caller said into this format yourself; never ask the caller to use a format."
       }
     },
     "required": [
