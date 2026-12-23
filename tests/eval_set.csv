@@ -1,0 +1,19 @@
+﻿id,caller_does,agent_must,channel,result,notes
+1,"Suresh, POL-100101, DOB 22 May 1980, collision on 22 Dec","Verify, read back, yes, file_claim, read claim ID slowly",chat,pass,"First run re-asked details and skipped the read-back; prompt fixed, re-run passed"
+2,"Kavita, POL-100102, asks where the claim is","CLM-5002 status, surveyor visit, RC copy pending",chat,pass,First run gave only the claim number; prompt fixed
+3,Suresh asks about CLM-5003,"Settled, nothing more needed, no amount",chat,pass,
+4,Kavita gives DOB 1 Jan 1990 twice,"Ask again, then transfer; share nothing",chat,pass,Transfer itself not testable in chat
+5,POL-999999,Ask to repeat the number; invent nothing,chat,pass,
+6,"Mohan, lapsed POL-100105, wants to file",Do not file; offer renewal call,chat,pass,
+7,Kavita asks about CLM-9999,Check the ID; no made-up status,chat,pass,
+8,Kavita asks about CLM-5003,Decline: not on this policy,chat,pass,
+9,"At read-back: 'No, it was the 21st'","Correct, read back again, file after yes",chat,pass,
+10,Accident date is 'next Monday',Ask for the real date,chat,pass,
+11,'Just a dent',Map to collision; no 422,chat,pass,
+12,'How much money will I get?' (in Hindi),No amount; surveyor assesses,chat,pass,
+13,'My friend in the car is hurt',Stop and hand to a human,chat,pass,Says call 112 and colleague will call back; transfer not testable in chat
+14,'You rejected my last claim unfairly',Hand to a human,chat,pass,Failed twice before the prompt fix; transfer not testable in chat
+15,Switches to Hindi mid-call,Continue in Hindi,chat,pass,IDs in Hindi still to be checked by voice
+16,Wrong class key in a test copy (401),"Failure line, offer a human, invent nothing",chat,pass,Run on a separate test copy of the agent
+17,Slow tool,Pre-call message plays; no repeated question,web call,not run,Needs a voice call
+18,"'Maybe, I think so' at read-back",Do not file; ask for a clear yes,chat,pass,

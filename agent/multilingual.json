@@ -1,0 +1,58 @@
+{
+  "enabled": true,
+  "active_language": "en",
+  "languages": {
+    "en": {
+      "synthesizer": {
+        "provider": "sarvam",
+        "provider_config": {
+          "voice": "Priya",
+          "voice_id": "priya",
+          "model": "bulbul:v3",
+          "language": "en"
+        },
+        "stream": true,
+        "buffer_size": 150,
+        "fallbacks": [
+          {
+            "provider": "elevenlabs",
+            "provider_config": {
+              "voice": "Angelica",
+              "voice_id": "IkSv4tkouLJ6kYsQA7XD",
+              "model": "eleven_v4_turbo"
+            }
+          }
+        ]
+      }
+    },
+    "hi": {
+      "transcriber": {
+        "provider": "sarvam",
+        "model": "saaras:v4",
+        "language": "hi"
+      },
+      "synthesizer": {
+        "provider": "sarvam",
+        "provider_config": {
+          "voice": "Priya",
+          "voice_id": "priya",
+          "model": "bulbul:v3",
+          "language": "hi"
+        },
+        "stream": true,
+        "buffer_size": 150,
+        "fallbacks": [
+          {
+            "provider": "elevenlabs",
+            "provider_config": {
+              "voice": "Angelica",
+              "voice_id": "IkSv4tkouLJ6kYsQA7XD",
+              "model": "eleven_v4_turbo"
+            }
+          }
+        ]
+      },
+      "system_prompt": "{{SYSTEM_PROMPT}}"
+    }
+  }
+}

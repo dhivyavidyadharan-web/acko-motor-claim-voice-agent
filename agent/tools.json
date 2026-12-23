@@ -1,0 +1,148 @@
+[
+  {
+    "name": "verify_policy",
+    "description": "Use this first, as soon as the caller has told you both their policy number and date of birth. It verifies the holder and returns the policy status and any open claim. If verified is false, ask for the date of birth again; share nothing before verified is true.",
+    "pre_call_message": {
+      "en": "Thank you. One moment while I find your policy.",
+      "hi": "धन्यवाद। एक पल, मैं आपकी policy देख रही हूँ।"
+    },
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "policy_number": {
+          "type": "string",
+          "description": "Policy number in the format POL-100102. If the caller says only the digits, send the digits."
+        },
+        "dob": {
+          "type": "string",
+          "description": "Holder's date of birth in YYYY-MM-DD format, for example 1987-09-03."
+        }
+      },
+      "required": [
+        "policy_number",
+        "dob"
+      ]
+    },
+    "key": "custom_task",
+    "value": {
+      "method": "GET",
+      "url": "{{SANDBOX_BASE_URL}}/insurance/policies",
+      "api_token": "Bearer {{SANDBOX_API_TOKEN}}",
+      "headers": {},
+      "param": {
+        "policy_number": "%(policy_number)s",
+        "dob": "%(dob)s"
+      }
+    }
+  },
+  {
+    "name": "get_claim_status",
+    "description": "Use this when a verified caller asks about an existing claim. Use the claim ID from verify_policy or the one the caller says. Check the returned policy_number matches the verified policy before sharing anything.",
+    "pre_call_message": {
+      "en": "Let me check the status of your claim.",
+      "hi": "मैं आपके claim का status देखती हूँ।"
+    },
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "claim_id": {
+          "type": "string",
+          "description": "Claim ID in the format CLM-5002. If the caller says only the digits, send the digits."
+        }
+      },
+      "required": [
+        "claim_id"
+      ]
+    },
+    "key": "custom_task",
+    "value": {
+      "method": "GET",
+      "url": "{{SANDBOX_BASE_URL}}/insurance/claims",
+      "api_token": "Bearer {{SANDBOX_API_TOKEN}}",
+      "headers": {},
+      "param": {
+        "claim_id": "%(claim_id)s"
+      }
+    }
+  },
+  {
+    "name": "file_claim",
+    "description": "Register a new claim. Use only after verify_policy shows an active policy, you have read back the policy number, incident date, damage type and description, and the caller said a clear yes. Call once. Never retry.",
+    "pre_call_message": {
+      "en": "Thank you. I am registering your claim now.",
+      "hi": "धन्यवाद। मैं आपका claim register कर रही हूँ।"
+    },
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "policy_number": {
+          "type": "string",
+          "description": "Verified policy number, for example POL-100101."
+        },
+        "incident_date": {
+          "type": "string",
+          "description": "Date of the incident in YYYY-MM-DD format, not in the future."
+        },
+        "damage_type": {
+          "type": "string",
+          "description": "One of: collision, theft, flood, fire, glass, other."
+        },
+        "description": {
+          "type": "string",
+          "description": "One or two sentences in English on what happened."
+        }
+      },
+      "required": [
+        "policy_number",
+        "incident_date",
+        "damage_type",
+        "description"
+      ]
+    },
+    "key": "custom_task",
+    "value": {
+      "method": "POST",
+      "url": "{{SANDBOX_BASE_URL}}/insurance/claims",
+      "api_token": "Bearer {{SANDBOX_API_TOKEN}}",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "param": {
+        "policy_number": "%(policy_number)s",
+        "incident_date": "%(incident_date)s",
+        "damage_type": "%(damage_type)s",
+        "description": "%(description)s"
+      }
+    }
+  },
+  {
+    "name": "transfer_call",
+    "key": "transfer_call",
+    "description": "Transfer to a human at once when anyone is injured, the caller disputes a decision or complains, asks for a human, two verification checks have failed, or the claim system fails and the caller wants help.",
+    "pre_call_message": {
+      "en": "I'm connecting you to a colleague. Please stay on the line.",
+      "hi": "मैं आपको हमारे साथी से जोड़ रहा हूँ। कृपया लाइन पर रहें।"
+    },
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "call_sid": {
+          "type": "string",
+          "description": "unique call id"
+        }
+      },
+      "required": [
+        "call_sid"
+      ]
+    },
+    "value": {
+      "method": "POST",
+      "url": null,
+      "api_token": null,
+      "param": {
+        "call_transfer_number": "{{TRANSFER_PHONE_NUMBER}}",
+        "call_sid": "%(call_sid)s"
+      }
+    }
+  }
+]

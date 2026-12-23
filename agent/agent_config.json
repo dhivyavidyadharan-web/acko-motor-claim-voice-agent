@@ -1,0 +1,97 @@
+{
+  "agent_config": {
+    "agent_name": "Acko motor claim voice agent",
+    "agent_welcome_message": "Hello, you have reached the Acko motor claim line. I am Asha. You can speak in English or Hindi. How can I help you?",
+    "tasks": [
+      {
+        "task_type": "conversation",
+        "toolchain": {
+          "execution": "sequential",
+          "pipelines": [
+            [
+              "transcriber",
+              "llm",
+              "synthesizer"
+            ]
+          ]
+        },
+        "tools_config": {
+          "llm_agent": {
+            "agent_type": "simple_llm_agent",
+            "agent_flow_type": "streaming",
+            "llm_config": {
+              "provider": "openai",
+              "model": "gpt-5.4-mini",
+              "max_tokens": 150,
+              "temperature": 1,
+              "reasoning_effort": "none",
+              "fallbacks": [
+                {
+                  "provider": "azure",
+                  "model": "azure/gpt-5.4-mini",
+                  "reasoning_effort": "none"
+                }
+              ]
+            }
+          },
+          "transcriber": {
+            "provider": "deepgram",
+            "model": "nova-3",
+            "language": "en",
+            "stream": true,
+            "encoding": "linear16",
+            "sampling_rate": 16000,
+            "endpointing": 250,
+            "fallbacks": [
+              {
+                "provider": "sarvam",
+                "model": "saaras:v4"
+              }
+            ]
+          },
+          "synthesizer": {
+            "provider": "sarvam",
+            "provider_config": {
+              "voice": "Priya",
+              "voice_id": "priya",
+              "model": "bulbul:v3",
+              "language": "en"
+            },
+            "stream": true,
+            "buffer_size": 150,
+            "fallbacks": [
+              {
+                "provider": "elevenlabs",
+                "provider_config": {
+                  "voice": "Angelica",
+                  "voice_id": "IkSv4tkouLJ6kYsQA7XD",
+                  "model": "eleven_v4_turbo"
+                }
+              }
+            ]
+          },
+          "input": {
+            "provider": "plivo",
+            "format": "wav"
+          },
+          "output": {
+            "provider": "plivo",
+            "format": "wav"
+          }
+        },
+        "task_config": {
+          "call_terminate": 420,
+          "hangup_after_silence": 20,
+          "number_of_words_for_interruption": 2,
+          "inbound_limit": -1,
+          "noise_cancellation_level": 80
+        }
+      }
+    ]
+  },
+  "agent_prompts": {
+    "task_1": {
+      "system_prompt": "{{SYSTEM_PROMPT}}"
+    }
+  }
+}
