@@ -1,7 +1,7 @@
 {
   "agent_config": {
     "agent_name": "Acko motor claim voice agent",
-    "agent_welcome_message": "Hello, you have reached the Acko motor claim line. I am Asha. You can speak in English or Hindi. How can I help you?",
+    "agent_welcome_message": "Hello, this is the Acko motor claim line. I am Asha, an AI assistant, and this call is recorded. You can speak English or Hindi. How can I help?",
     "tasks": [
       {
         "task_type": "conversation",
@@ -22,7 +22,7 @@
             "llm_config": {
               "provider": "openai",
               "model": "gpt-5.4-mini",
-              "max_tokens": 150,
+              "max_tokens": 300,
               "temperature": 1,
               "reasoning_effort": "none",
               "fallbacks": [
@@ -84,7 +84,9 @@
           "hangup_after_silence": 20,
           "number_of_words_for_interruption": 2,
           "inbound_limit": -1,
-          "noise_cancellation_level": 80
+          "noise_cancellation_level": 80,
+          "hangup_after_LLMCall": true,
+          "call_cancellation_prompt": "End the call only when the caller has said they need nothing more and has said goodbye, or has asked to end the call. Never end while a claim is being collected or confirmed."
         }
       }
     ]

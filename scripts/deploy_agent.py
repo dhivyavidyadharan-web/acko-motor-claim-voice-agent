@@ -1,4 +1,4 @@
-"""Create or update the Bolna agent from agent/ (prompt, config, tools).
+"""Create or update the Bolna agent from prompts/, config/ and tools/.
 
   python scripts/deploy_agent.py --dry-run   show the payload, send nothing
   python scripts/deploy_agent.py             create, or update if BOLNA_AGENT_ID is set
@@ -10,18 +10,18 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--dry-run", action="store_true")
 args = ap.parse_args()
 
-agent = ROOT / "agent"
-load = lambda name: json.loads((agent / name).read_text(encoding="utf-8"))
+load = lambda name: json.loads((ROOT / name).read_text(encoding="utf-8"))
+TOOLS = ["verify_policy", "get_claim_status", "file_claim", "transfer_call"]
 v, missing = values(), set()
-v["SYSTEM_PROMPT"] = (agent / "system_prompt.md").read_text(encoding="utf-8")
+v["SYSTEM_PROMPT"] = (ROOT / "prompts" / "agent_prompt.md").read_text(encoding="utf-8")
 
-payload = render(load("agent_config.json"), v, missing)
+payload = render(load("config/agent_config.json"), v, missing)
 tools_config = payload["agent_config"]["tasks"][0]["tools_config"]
-tools_config["multilingual_config"] = render(load("multilingual.json"), v, missing)
+tools_config["multilingual_config"] = render(load("config/multilingual.json"), v, missing)
 
 tools, params = [], {}
-for raw in load("tools.json"):
-    tool = render(raw, v, missing)
+for name in TOOLS:
+    tool = render(load(f"tools/{name}.json"), v, missing)
     params[tool["name"]] = tool.pop("value")
     tools.append(tool)
 tools_config["api_tools"] = {"tools": tools, "tools_params": params}

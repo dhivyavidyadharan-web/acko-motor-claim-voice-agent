@@ -1,0 +1,30 @@
+{
+  "name": "transfer_call",
+  "key": "transfer_call",
+  "description": "Transfer to a human at once when anyone is injured, the caller disputes a decision or complains, asks for a human, two verification checks have failed, or the claim system fails and the caller wants help.",
+  "pre_call_message": {
+    "en": "I'm connecting you to a colleague. Please stay on the line.",
+    "hi": "मैं आपको हमारे साथी से जोड़ रहा हूँ। कृपया लाइन पर रहें।"
+  },
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "call_sid": {
+        "type": "string",
+        "description": "unique call id"
+      }
+    },
+    "required": [
+      "call_sid"
+    ]
+  },
+  "value": {
+    "method": "POST",
+    "url": null,
+    "api_token": null,
+    "param": {
+      "call_transfer_number": "{{TRANSFER_PHONE_NUMBER}}",
+      "call_sid": "%(call_sid)s"
+    }
+  }
+}
